@@ -1,0 +1,11 @@
+//Global Variables
+
+//msg.sender, msg.value, block.timestamp, tx.origin (avoid).
+
+pragma solidity ^0.8.19;
+contract Globals {
+    function paidAction() public payable returns (address, uint) {
+        return (msg.sender, msg.value); // who sent and how much
+    }
+    function nowTs() public view returns (uint) { return block.timestamp; }
+}
